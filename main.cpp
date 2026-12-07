@@ -4,7 +4,7 @@
 #include <map>
 #include <unordered_map>
 #include <memory>
-enum Side{
+enum class Side{
   buy,
   sell,
 };
@@ -66,7 +66,7 @@ public:
     if (orders.contains(order.getOrderId())) return;
     orderPointer ptr = std::make_shared<Order>(order);
     orderPointers::iterator it;
-    if (order.getOrderSide() == buy) {
+    if (order.getOrderSide() == Side::buy) {
       bids[order.getOrderPrice()].push_back(ptr);
       it = std::prev(bids[order.getOrderPrice()].end());
     }
@@ -113,14 +113,14 @@ public:
     auto entry = order->second;
     Price price =entry.order->getOrderPrice();
     Side side = entry.order->getOrderSide();
-    if (side == buy) {
+    if (side == Side::buy) {
       auto& list = bids[price];
       list.erase(entry.location);
       if (list.empty()) {
         bids.erase(price);
       }
     }
-    else if (side == sell) {
+    else if (side == Side::sell) {
       auto& list = asks[price];
       list.erase(entry.location);
       if (list.empty()) {
