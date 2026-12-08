@@ -1,2 +1,4 @@
 Untitled.png
 Gameplan.png
+*.exe
+cmake-build-debug\
