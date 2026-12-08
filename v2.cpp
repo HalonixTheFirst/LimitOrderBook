@@ -85,10 +85,10 @@ public:
     tail=other.tail;
     other.tail=nullptr;
   }
-  Order getOrder(OrderId id) {
+  Order get(OrderId id) {
 
   }
-  Node* addOrder(Order order_){
+  Node* add(Order order_){
     Node* node = new Node(order_);
     node->prev = tail->prev;
     node->next = tail;
@@ -96,7 +96,7 @@ public:
     tail->prev = node;
     return node;
   }
-  void removeOrder(Node* node) {
+  void remove(Node* node) {
     if (node==nullptr || node==head || node==tail ) return;
     Node* temp = node->prev;
     node->next->prev = temp;
