@@ -4,6 +4,7 @@
 #include <map>
 #include <unordered_map>
 #include <memory>
+
 enum class Side{
   buy,
   sell,
@@ -54,7 +55,6 @@ using orderPointers = std::list<orderPointer>;
 struct OrderEntry {
   orderPointer order;
   orderPointers::iterator location;
-
 };
 class Orderbook{
   std::map<Price,orderPointers> asks;
